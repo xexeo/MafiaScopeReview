@@ -14,6 +14,7 @@ This is a self-contained package meant for public release on GitHub or Zenodo. *
 |------|-------------|
 | `INDEX.html` | Interactive portal — start here |
 | `SDG_deception_scoping_review_report.docx` | The full scoping-review report |
+| `SDG_deception_scoping_review_charting.xlsx` | The excel companion for the full report |
 | `Articles_Index.html` | Searchable, filterable index of all 41 studies |
 | `References.txt` | Plain-text reference list with original links |
 | `download_papers.ps1` / `download_papers.sh` | Optional helpers to fetch the 25 open-access arXiv PDFs |
