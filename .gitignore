@@ -1,0 +1,10 @@
+# Downloaded papers must NOT be committed or redistributed.
+# The helper scripts fetch open-access PDFs into articles/ for local use only.
+articles/*.pdf
+articles/*.PDF
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.tmp
+*~

@@ -1,0 +1,284 @@
+REFERENCE LIST — MafiaScopeReview
+Deception Strategies in Mafia/Werewolf and Related Social Deduction Games:
+A Scoping Review
+Generated: 4 June 2026
+
+-----------------------------------------------------------------------------
+ABOUT THIS LIST
+-----------------------------------------------------------------------------
+This file lists all 41 studies covered by the review, grouped into nine
+families (A-I). No paper is bundled in this package: each entry links to its
+ORIGINAL source.
+
+- arXiv, ACL Anthology and CEUR links are open access (free to download).
+- Springer, IEEE, ACM and Nature links require access under the publisher's
+  terms (often available via institutional subscriptions or by request to
+  the authors).
+
+The optional helper scripts (download_papers.ps1 / download_papers.sh)
+download only the 25 open-access arXiv PDFs, straight from arxiv.org, into
+the local "articles/" folder.
+
+=============================================================================
+GROUP A - MATHEMATICAL MODELS AND GAME THEORY (5 studies)
+=============================================================================
+
+[A1] Braverman, Etesami & Mossel (2008) - Mafia: A theoretical study of
+     players and coalitions in a partial information environment
+     Original: https://arxiv.org/abs/math/0609534
+     PDF:      https://arxiv.org/pdf/math/0609534      (arXiv, open access)
+
+[A2] Yao (2008) - A theoretical study of Mafia games
+     Original: https://arxiv.org/abs/0804.0071
+     PDF:      https://arxiv.org/pdf/0804.0071          (arXiv, open access)
+
+[A3] Migdal (2010) - A mathematical model of the Mafia game
+     Original: https://arxiv.org/abs/1009.1031
+     PDF:      https://arxiv.org/pdf/1009.1031          (arXiv, open access)
+
+[A4] Bi & Tanaka (2016) - Human-side strategies in the Werewolf game against
+     the stealth-werewolf strategy
+     Original: https://link.springer.com/chapter/10.1007/978-3-319-50935-8_9
+     DOI:      10.1007/978-3-319-50935-8_9              (Springer, publisher access)
+
+[A5] (2025) - Optimal strategy in the Werewolf game: a theoretical study
+     Original: https://dl.acm.org/doi/10.1145/3774646
+     DOI:      10.1145/3774646                          (ACM, publisher access)
+
+=============================================================================
+GROUP B - BEHAVIOURAL, VOCAL AND MULTIMODAL ANALYSIS (4 studies)
+=============================================================================
+
+[B1] Chittaranjan & Hung (2010) - Are you a werewolf? Detecting deceptive
+     roles and outcomes in a conversational role-playing game
+     Original: https://ieeexplore.ieee.org/document/5494961
+     DOI:      10.1109/ICASSP.2010.5494961              (IEEE, publisher access)
+
+[B2] Hung & Chittaranjan (2010) - The Idiap Wolf Corpus: exploring group
+     behaviour in a competitive role-playing game
+     Original: https://dl.acm.org/doi/10.1145/1873951.1874102
+     DOI:      10.1145/1873951.1874102                  (ACM, publisher access)
+
+[B3] Lai et al. (2023) - Werewolf Among Us: multimodal resources for modeling
+     persuasion behaviors in social deduction games
+     Original: https://aclanthology.org/2023.findings-acl.411/
+     DOI:      10.18653/v1/2023.findings-acl.411        (ACL Anthology, open access)
+
+[B4] Stepputtis et al. (2023) - Long-horizon dialogue understanding for role
+     identification in the game of Avalon with large language models
+     Original: https://aclanthology.org/2023.findings-emnlp.748/
+     DOI:      10.18653/v1/2023.findings-emnlp.748      (ACL Anthology, open access)
+
+=============================================================================
+GROUP C - TEXT-BASED DECEPTION DETECTION (2 studies)
+=============================================================================
+
+[C1] de Ruiter & Kachergis (2018) - The Mafiascum dataset: a large text
+     corpus for deception detection
+     Original: https://arxiv.org/abs/1811.07851
+     PDF:      https://arxiv.org/pdf/1811.07851         (arXiv, open access)
+     Dataset:  https://github.com/bderuiter/mafiascum-corpus
+
+[C2] Ibraheem, Zhou & DeNero (2022) - Putting the con in context: identifying
+     deceptive actors in the game of Mafia
+     Original: https://arxiv.org/abs/2207.02253
+     PDF:      https://arxiv.org/pdf/2207.02253         (arXiv, open access)
+
+=============================================================================
+GROUP D - PRE-LLM AGENTS, SIMULATION AND LOG ANALYSIS (8 studies)
+=============================================================================
+
+[D1] Nakamura et al. (2016) - Constructing a human-like agent for the
+     Werewolf game using a psychological model based on multiple perspectives
+     Original: https://www.researchgate.net/publication/313808845
+     DOI:      10.1109/SSCI.2016.7850031                (IEEE, publisher access)
+
+[D2] Hirata et al. (2016) - Werewolf game modeling using action probabilities
+     based on play-log analysis
+     Original: https://link.springer.com/chapter/10.1007/978-3-319-50935-8_10
+     DOI:      10.1007/978-3-319-50935-8_10             (Springer, publisher access)
+
+[D3] Toriumi et al. (2017) - AI Wolf contest: development of game AI using
+     collective intelligence
+     Original: https://link.springer.com/chapter/10.1007/978-3-319-57969-6_8
+     DOI:      10.1007/978-3-319-57969-6_8              (Springer, publisher access)
+
+[D4] (2017) - Behavior analysis of executed and attacked players in the
+     Werewolf game by Inductive Logic Programming (ILP)
+     Original: https://ceur-ws.org/Vol-1865/paper-08.pdf   (CEUR-WS, open access)
+
+[D5] Wang & Kaneko (2018) - Application of deep reinforcement learning in
+     Werewolf game agents
+     Original: https://www.researchgate.net/publication/329953029
+     Venue:    TAAI 2018                                (author self-archive)
+
+[D6] (2019) - A study of AI agent commitment in One Night Ultimate Werewolf
+     with human players
+     Original: https://dl.acm.org/doi/abs/10.5555/3505425.3505445
+     Venue:    AIIDE 2019                               (ACM, publisher access)
+
+[D7] (2023) - Playing the Werewolf game with artificial intelligence for
+     language understanding
+     Original: https://arxiv.org/abs/2302.10646
+     PDF:      https://arxiv.org/pdf/2302.10646         (arXiv, open access)
+
+[D8] (2024) - Prediction of execution and attack probabilities in the
+     Werewolf game using machine learning of game logs
+     Original: https://link.springer.com/chapter/10.1007/978-981-97-1714-9_13
+     DOI:      10.1007/978-981-97-1714-9_13             (Springer, publisher access)
+
+=============================================================================
+GROUP E - DEDUCTION VIA DEEP RL / SEARCH (1 study)
+=============================================================================
+
+[E1] Serrino, Kleiman-Weiner, Parkes & Tenenbaum (2019) - Finding friend and
+     foe in multi-agent games (DeepRole)
+     Original: https://arxiv.org/abs/1906.02330
+     PDF:      https://arxiv.org/pdf/1906.02330         (arXiv, open access)
+     Venue:    NeurIPS 2019
+
+=============================================================================
+GROUP F - LLM AGENTS THAT PLAY WEREWOLF (7 studies)
+=============================================================================
+
+[F1] Xu et al. (2023) - Exploring large language models for communication
+     games: an empirical study on Werewolf
+     Original: https://arxiv.org/abs/2309.04658
+     PDF:      https://arxiv.org/pdf/2309.04658         (arXiv, open access)
+
+[F2] Xu et al. (2024) - Language agents with reinforcement learning for
+     strategic play in the Werewolf game
+     Original: https://arxiv.org/abs/2310.18940
+     PDF:      https://arxiv.org/pdf/2310.18940         (arXiv, open access)
+     Venue:    ICML 2024
+
+[F3] (2024) - Enhance reasoning for large language models in the game Werewolf
+     Original: https://arxiv.org/abs/2402.02330
+     PDF:      https://arxiv.org/pdf/2402.02330         (arXiv, open access)
+
+[F4] (2025) - Learning strategic language agents in the Werewolf game with
+     iterative latent-space policy optimization
+     Original: https://arxiv.org/abs/2502.04686
+     PDF:      https://arxiv.org/pdf/2502.04686         (arXiv, open access)
+
+[F5] (2025) - MultiMind: enhancing Werewolf agents with multimodal reasoning
+     and theory of mind
+     Original: https://arxiv.org/abs/2504.18039
+     PDF:      https://arxiv.org/pdf/2504.18039         (arXiv, open access)
+
+[F6] (2024) - An implementation of a Werewolf agent that does not truly trust
+     LLMs
+     Original: https://arxiv.org/abs/2409.01575
+     PDF:      https://arxiv.org/pdf/2409.01575         (arXiv, open access)
+     Venue:    AIWolfDial 2024
+
+[F7] Bailis, Friedhoff & Chen (2024) - Werewolf Arena: a case study in LLM
+     evaluation via social deduction
+     Original: https://arxiv.org/abs/2407.13943
+     PDF:      https://arxiv.org/pdf/2407.13943         (arXiv, open access)
+
+=============================================================================
+GROUP G - LLM AGENTS IN ADJACENT GAMES (6 studies)
+=============================================================================
+
+[G1] Wang et al. (2023) - Avalon's game of thoughts: battle against deception
+     through recursive contemplation (ReCon)
+     Original: https://arxiv.org/abs/2310.01320
+     PDF:      https://arxiv.org/pdf/2310.01320         (arXiv, open access)
+
+[G2] Light et al. (2023) - AvalonBench: evaluating LLMs playing the game of
+     Avalon
+     Original: https://arxiv.org/abs/2310.05036
+     PDF:      https://arxiv.org/pdf/2310.05036         (arXiv, open access)
+
+[G3] O'Gara (2023) - Hoodwinked: deception and cooperation in a text-based
+     game for language models
+     Original: https://arxiv.org/abs/2308.01404
+     PDF:      https://arxiv.org/pdf/2308.01404         (arXiv, open access)
+
+[G4] Sarkar et al. (2025) - Training language models for social deduction
+     with multi-agent reinforcement learning
+     Original: https://arxiv.org/abs/2502.06060
+     PDF:      https://arxiv.org/pdf/2502.06060         (arXiv, open access)
+     Venue:    AAMAS 2025
+
+[G5] (2025) - Among Us: a sandbox for measuring and detecting agentic
+     deception
+     Original: https://arxiv.org/abs/2504.04072
+     PDF:      https://arxiv.org/pdf/2504.04072         (arXiv, open access)
+     Venue:    NeurIPS 2025
+
+[G6] (2026) - Deception and communication in autonomous multi-agent systems:
+     an experimental study with Among Us
+     Original: https://arxiv.org/abs/2603.26635
+     PDF:      https://arxiv.org/pdf/2603.26635         (arXiv, open access)
+
+=============================================================================
+GROUP H - LLM-BASED DETECTION AND EVALUATION (6 studies)
+=============================================================================
+
+[H1] Yoo & Kim (2024) - Finding deceivers in social context with large
+     language models: the case of the Mafia game
+     Original: https://www.nature.com/articles/s41598-024-81997-5
+     DOI:      10.1038/s41598-024-81997-5               (Scientific Reports)
+
+[H2] (2025) - Deceive, detect, and disclose: large language models play
+     Mini-Mafia
+     Original: https://arxiv.org/abs/2509.23023
+     PDF:      https://arxiv.org/pdf/2509.23023         (arXiv, open access)
+
+[H3] (2025) - Beyond survival: evaluating LLMs in social deduction games with
+     human-aligned strategies
+     Original: https://arxiv.org/abs/2510.11389
+     PDF:      https://arxiv.org/pdf/2510.11389         (arXiv, open access)
+
+[H4] (2025) - CSP4SDG: constraint and information-theory based role
+     identification in social deduction games with LLM-enhanced inference
+     Original: https://arxiv.org/abs/2511.06175
+     PDF:      https://arxiv.org/pdf/2511.06175         (arXiv, open access)
+
+[H5] (2025) - WOLF: Werewolf-based observations for LLM deception and
+     falsehoods
+     Original: https://arxiv.org/abs/2512.09187
+     PDF:      https://arxiv.org/pdf/2512.09187         (arXiv, open access)
+
+[H6] (2026) - Measuring LLM deception quality against humans in Werewolf
+     Original: https://arxiv.org/abs/2601.13709
+     PDF:      https://arxiv.org/pdf/2601.13709         (arXiv, open access)
+
+=============================================================================
+GROUP I - AIWOLFDIAL SHARED-TASK SUMMARIES (2 studies)
+=============================================================================
+
+[I1] Kano et al. (2023) - AIWolfDial 2023: summary of the natural-language
+     division of the 5th International AIWolf Contest
+     Original: https://aclanthology.org/2023.inlg-genchal.13/
+     DOI:      10.18653/v1/2023.inlg-genchal.13         (ACL Anthology, open access)
+
+[I2] Kano et al. (2024) - AIWolfDial 2024: summary of the natural-language
+     division of the 6th International AIWolf Contest
+     Original: https://aclanthology.org/2024.aiwolfdial-1.1/
+     DOI:      10.18653/v1/2024.aiwolfdial-1.1          (ACL Anthology, open access)
+
+=============================================================================
+SUMMARY
+=============================================================================
+Total studies: 41 (2008-2026)
+  Group A (Mathematical models) ........ 5
+  Group B (Behavioural/multimodal) ..... 4
+  Group C (Text-based detection) ....... 2
+  Group D (Pre-LLM agents) ............. 8
+  Group E (Deep RL / search) ........... 1
+  Group F (LLM Werewolf agents) ........ 7
+  Group G (LLM adjacent games) ......... 6
+  Group H (LLM detection/evaluation) ... 6
+  Group I (AIWolfDial summaries) ....... 2
+
+Access:
+  Open access (arXiv / ACL / CEUR) ..... 30 studies
+  Publisher access (Springer/IEEE/ACM/Nature/TAAI) ... 11 studies
+
+No paper is redistributed in this package; all links point to original
+sources. See NOTICE.txt for copyright details and AI_DISCLOSURE.md for the
+statement on AI-assisted production.
+=============================================================================

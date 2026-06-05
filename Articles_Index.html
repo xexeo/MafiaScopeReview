@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Articles Index — Deception in Mafia/Werewolf</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #333; min-height: 100vh; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; text-align: center; }
+        header h1 { font-size: 2.4em; margin-bottom: 10px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding: 30px; background: #f8f9fa; border-bottom: 2px solid #e0e0e0; }
+        .stat-box { text-align: center; }
+        .stat-number { font-size: 2.5em; font-weight: bold; color: #667eea; }
+        .stat-label { color: #666; margin-top: 5px; }
+        .controls { padding: 20px; background: #f8f9fa; border-bottom: 2px solid #e0e0e0; display: flex; gap: 15px; flex-wrap: wrap; }
+        .search-box { flex: 1; min-width: 250px; }
+        .search-box input { width: 100%; padding: 10px 15px; border: 2px solid #ddd; border-radius: 5px; }
+        .search-box input:focus { outline: none; border-color: #667eea; }
+        .filter-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+        button { padding: 8px 15px; border: 2px solid #667eea; background: white; color: #667eea; border-radius: 5px; cursor: pointer; font-weight: bold; transition: all 0.3s; }
+        button:hover { background: #667eea; color: white; }
+        button.active { background: #667eea; color: white; }
+        .content { padding: 30px; }
+        .group { margin-bottom: 40px; border: 2px solid #e0e0e0; border-radius: 8px; }
+        .group-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 20px; font-size: 1.2em; font-weight: bold; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .count { background: rgba(255,255,255,0.3); padding: 5px 10px; border-radius: 3px; font-size: 0.85em; }
+        .group-content { padding: 20px; }
+        .article { display: flex; gap: 15px; padding: 15px; margin-bottom: 15px; background: #f8f9fa; border-left: 4px solid #667eea; border-radius: 5px; }
+        .article:hover { background: #e8ecff; box-shadow: 0 5px 15px rgba(102,126,234,0.2); transform: translateX(5px); }
+        .article-id { font-weight: bold; color: #667eea; min-width: 50px; }
+        .article-info { flex: 1; }
+        .article-title { font-weight: bold; color: #333; margin-bottom: 5px; }
+        .article-authors { font-size: 0.9em; color: #666; margin-bottom: 8px; }
+        .article-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .link-btn { padding: 6px 12px; font-size: 0.85em; border: 1px solid; border-radius: 4px; text-decoration: none; display: inline-block; transition: all 0.3s; cursor: pointer; }
+        .link-btn.arxiv { border-color: #2e7d32; color: #2e7d32; background: white; }
+        .link-btn.arxiv:hover { background: #2e7d32; color: white; }
+        .link-btn.external { border-color: #e65100; color: #e65100; background: white; }
+        .link-btn.external:hover { background: #e65100; color: white; }
+        .access-tag { font-size: 0.75em; color: #888; }
+        footer { background: #f8f9fa; padding: 20px; text-align: center; color: #666; border-top: 2px solid #e0e0e0; }
+        .no-results { text-align: center; padding: 40px; color: #999; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>&#128214; Articles Index</h1>
+            <p>Scoping Review: Deception Strategies in Mafia/Werewolf and Related Social Deduction Games</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Generated 4 June 2026 &middot; every link points to the paper's original source</p>
+        </header>
+        <div class="stats">
+            <div class="stat-box"><div class="stat-number">41</div><div class="stat-label">Studies reviewed</div></div>
+            <div class="stat-box"><div class="stat-number">9</div><div class="stat-label">Research families</div></div>
+            <div class="stat-box"><div class="stat-number">2008&ndash;2026</div><div class="stat-label">Period covered</div></div>
+            <div class="stat-box"><div class="stat-number">&uarr; 2023+</div><div class="stat-label">Pivot to LLMs</div></div>
+        </div>
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search by author, title, year...">
+            </div>
+            <div class="filter-buttons">
+                <button onclick="filterGroup('all')" class="active" id="btn-all">All</button>
+                <button onclick="filterGroup('A')" id="btn-A">Mathematical</button>
+                <button onclick="filterGroup('F')" id="btn-F">LLM Werewolf</button>
+                <button onclick="filterGroup('H')" id="btn-H">Detection</button>
+            </div>
+        </div>
+        <div class="content" id="content"></div>
+        <footer>
+            <p><strong>How to use:</strong> click a button to open the study at its original source. No PDF is stored in this package.</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">To download the 25 open-access arXiv papers in bulk, run <code>download_papers.ps1</code> or <code>download_papers.sh</code>.</p>
+            <p style="margin-top: 10px; font-size: 0.85em; color:#999;">This review was AI-produced (ChatGPT 5.5 specification + Claude Opus 4.8 execution); see AI_DISCLOSURE.md. Verify all sources.</p>
+        </footer>
+    </div>
+
+    <script>
+        const articles = {
+            'A': [
+                { id: 'A1', title: 'Mafia: a theoretical study of players and coalitions', authors: 'Braverman, Etesami & Mossel (2008)', url: 'https://arxiv.org/abs/math/0609534', access: 'oa' },
+                { id: 'A2', title: 'A theoretical study of Mafia games', authors: 'Yao (2008)', url: 'https://arxiv.org/abs/0804.0071', access: 'oa' },
+                { id: 'A3', title: 'A mathematical model of the Mafia game', authors: 'Migdal (2010)', url: 'https://arxiv.org/abs/1009.1031', access: 'oa' },
+                { id: 'A4', title: 'Human-side strategies against the stealth-werewolf strategy', authors: 'Bi & Tanaka (2016)', url: 'https://link.springer.com/chapter/10.1007/978-3-319-50935-8_9', access: 'pub' },
+                { id: 'A5', title: 'Optimal strategy in the Werewolf game: a theoretical study', authors: '(2025)', url: 'https://dl.acm.org/doi/10.1145/3774646', access: 'pub' }
+            ],
+            'B': [
+                { id: 'B1', title: 'Are you a werewolf? Detecting deceptive roles and outcomes', authors: 'Chittaranjan & Hung (2010)', url: 'https://ieeexplore.ieee.org/document/5494961', access: 'pub' },
+                { id: 'B2', title: 'The Idiap Wolf Corpus: exploring group behaviour', authors: 'Hung & Chittaranjan (2010)', url: 'https://dl.acm.org/doi/10.1145/1873951.1874102', access: 'pub' },
+                { id: 'B3', title: 'Werewolf Among Us: multimodal resources for modeling persuasion', authors: 'Lai et al. (2023)', url: 'https://aclanthology.org/2023.findings-acl.411/', access: 'oa' },
+                { id: 'B4', title: 'Long-horizon dialogue understanding for role identification in Avalon', authors: 'Stepputtis et al. (2023)', url: 'https://aclanthology.org/2023.findings-emnlp.748/', access: 'oa' }
+            ],
+            'C': [
+                { id: 'C1', title: 'The Mafiascum dataset: a large text corpus for deception detection', authors: 'de Ruiter & Kachergis (2018)', url: 'https://arxiv.org/abs/1811.07851', access: 'oa' },
+                { id: 'C2', title: 'Putting the con in context: identifying deceptive actors in Mafia', authors: 'Ibraheem, Zhou & DeNero (2022)', url: 'https://arxiv.org/abs/2207.02253', access: 'oa' }
+            ],
+            'D': [
+                { id: 'D1', title: 'Constructing a human-like agent using a psychological model', authors: 'Nakamura et al. (2016)', url: 'https://www.researchgate.net/publication/313808845', access: 'pub' },
+                { id: 'D2', title: 'Werewolf game modeling using action probabilities from play-logs', authors: 'Hirata et al. (2016)', url: 'https://link.springer.com/chapter/10.1007/978-3-319-50935-8_10', access: 'pub' },
+                { id: 'D3', title: 'AI Wolf contest: development of game AI using collective intelligence', authors: 'Toriumi et al. (2017)', url: 'https://link.springer.com/chapter/10.1007/978-3-319-57969-6_8', access: 'pub' },
+                { id: 'D4', title: 'Behavior analysis of executed and attacked players by ILP', authors: '(2017)', url: 'https://ceur-ws.org/Vol-1865/paper-08.pdf', access: 'oa' },
+                { id: 'D5', title: 'Application of deep reinforcement learning in Werewolf agents', authors: 'Wang & Kaneko (2018)', url: 'https://www.researchgate.net/publication/329953029', access: 'pub' },
+                { id: 'D6', title: 'AI agent commitment in One Night Ultimate Werewolf', authors: '(2019)', url: 'https://dl.acm.org/doi/abs/10.5555/3505425.3505445', access: 'pub' },
+                { id: 'D7', title: 'Playing the Werewolf game with AI for language understanding', authors: '(2023)', url: 'https://arxiv.org/abs/2302.10646', access: 'oa' },
+                { id: 'D8', title: 'Prediction of execution and attack probabilities via ML of game logs', authors: '(2024)', url: 'https://link.springer.com/chapter/10.1007/978-981-97-1714-9_13', access: 'pub' }
+            ],
+            'E': [
+                { id: 'E1', title: 'Finding friend and foe in multi-agent games (DeepRole)', authors: 'Serrino et al. (2019)', url: 'https://arxiv.org/abs/1906.02330', access: 'oa' }
+            ],
+            'F': [
+                { id: 'F1', title: 'Exploring LLMs for communication games: an empirical study on Werewolf', authors: 'Xu et al. (2023)', url: 'https://arxiv.org/abs/2309.04658', access: 'oa' },
+                { id: 'F2', title: 'Language agents with reinforcement learning for the Werewolf game', authors: 'Xu et al. (2024)', url: 'https://arxiv.org/abs/2310.18940', access: 'oa' },
+                { id: 'F3', title: 'Enhance reasoning for large language models in the game Werewolf', authors: '(2024)', url: 'https://arxiv.org/abs/2402.02330', access: 'oa' },
+                { id: 'F4', title: 'Strategic agents with iterative latent-space policy optimization', authors: '(2025)', url: 'https://arxiv.org/abs/2502.04686', access: 'oa' },
+                { id: 'F5', title: 'MultiMind: multimodal reasoning and theory of mind for Werewolf agents', authors: '(2025)', url: 'https://arxiv.org/abs/2504.18039', access: 'oa' },
+                { id: 'F6', title: 'An implementation of a Werewolf agent that does not truly trust LLMs', authors: '(2024)', url: 'https://arxiv.org/abs/2409.01575', access: 'oa' },
+                { id: 'F7', title: 'Werewolf Arena: a case study in LLM evaluation via social deduction', authors: 'Bailis, Friedhoff & Chen (2024)', url: 'https://arxiv.org/abs/2407.13943', access: 'oa' }
+            ],
+            'G': [
+                { id: 'G1', title: "Avalon's game of thoughts: recursive contemplation (ReCon)", authors: 'Wang et al. (2023)', url: 'https://arxiv.org/abs/2310.01320', access: 'oa' },
+                { id: 'G2', title: 'AvalonBench: evaluating LLMs playing the game of Avalon', authors: 'Light et al. (2023)', url: 'https://arxiv.org/abs/2310.05036', access: 'oa' },
+                { id: 'G3', title: 'Hoodwinked: deception and cooperation in a text-based game', authors: "O'Gara (2023)", url: 'https://arxiv.org/abs/2308.01404', access: 'oa' },
+                { id: 'G4', title: 'Training language models for social deduction with multi-agent RL', authors: 'Sarkar et al. (2025)', url: 'https://arxiv.org/abs/2502.06060', access: 'oa' },
+                { id: 'G5', title: 'Among Us: a sandbox for measuring and detecting agentic deception', authors: '(2025)', url: 'https://arxiv.org/abs/2504.04072', access: 'oa' },
+                { id: 'G6', title: 'Deception and communication in autonomous multi-agent systems (Among Us)', authors: '(2026)', url: 'https://arxiv.org/abs/2603.26635', access: 'oa' }
+            ],
+            'H': [
+                { id: 'H1', title: 'Finding deceivers in social context with LLMs: the Mafia game', authors: 'Yoo & Kim (2024)', url: 'https://www.nature.com/articles/s41598-024-81997-5', access: 'pub' },
+                { id: 'H2', title: 'Deceive, detect, and disclose: LLMs play Mini-Mafia', authors: '(2025)', url: 'https://arxiv.org/abs/2509.23023', access: 'oa' },
+                { id: 'H3', title: 'Beyond survival: evaluating LLMs with human-aligned strategies', authors: '(2025)', url: 'https://arxiv.org/abs/2510.11389', access: 'oa' },
+                { id: 'H4', title: 'CSP4SDG: constraint and information-theory role identification', authors: '(2025)', url: 'https://arxiv.org/abs/2511.06175', access: 'oa' },
+                { id: 'H5', title: 'WOLF: Werewolf-based observations for LLM deception and falsehoods', authors: '(2025)', url: 'https://arxiv.org/abs/2512.09187', access: 'oa' },
+                { id: 'H6', title: 'Measuring LLM deception quality against humans in Werewolf', authors: '(2026)', url: 'https://arxiv.org/abs/2601.13709', access: 'oa' }
+            ],
+            'I': [
+                { id: 'I1', title: 'AIWolfDial 2023: natural-language division summary (5th AIWolf Contest)', authors: 'Kano et al. (2023)', url: 'https://aclanthology.org/2023.inlg-genchal.13/', access: 'oa' },
+                { id: 'I2', title: 'AIWolfDial 2024: natural-language division summary (6th AIWolf Contest)', authors: 'Kano et al. (2024)', url: 'https://aclanthology.org/2024.aiwolfdial-1.1/', access: 'oa' }
+            ]
+        };
+
+        const groupLabels = {
+            'A': 'Mathematical Models and Game Theory',
+            'B': 'Behavioural, Vocal and Multimodal Analysis',
+            'C': 'Text-Based Deception Detection',
+            'D': 'Pre-LLM Agents, Simulation and Log Analysis',
+            'E': 'Deduction via Deep RL / Search',
+            'F': 'LLM Agents that Play Werewolf',
+            'G': 'LLM Agents in Adjacent Games',
+            'H': 'LLM-Based Detection and Evaluation',
+            'I': 'AIWolfDial Shared-Task Summaries'
+        };
+
+        let currentFilter = 'all';
+
+        function renderContent() {
+            const content = document.getElementById('content');
+            const searchInput = document.getElementById('searchInput').value.toLowerCase();
+            let html = '';
+            let totalShown = 0;
+
+            for (const [group, items] of Object.entries(articles)) {
+                if (currentFilter !== 'all' && currentFilter !== group) continue;
+
+                let cards = '';
+                items.forEach(article => {
+                    const searchText = `${article.id} ${article.title} ${article.authors}`.toLowerCase();
+                    if (searchInput && !searchText.includes(searchInput)) return;
+                    totalShown++;
+                    const cls = article.access === 'oa' ? 'arxiv' : 'external';
+                    const label = article.access === 'oa' ? 'Original source (open access)' : 'Original source (publisher)';
+                    cards += `<div class="article" data-id="${article.id}">
+                        <div class="article-id">[${article.id}]</div>
+                        <div class="article-info">
+                            <div class="article-title">${article.title}</div>
+                            <div class="article-authors">${article.authors}</div>
+                            <div class="article-links">
+                                <a href="${article.url}" target="_blank" rel="noopener" class="link-btn ${cls}">${label} &#8599;</a>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+
+                if (cards) {
+                    html += `<div class="group" data-group="${group}">
+                        <div class="group-header" onclick="toggleGroup(this)">
+                            <span>${group} &mdash; ${groupLabels[group]}</span>
+                            <span class="count">${items.length} studies</span>
+                        </div>
+                        <div class="group-content">${cards}</div>
+                    </div>`;
+                }
+            }
+
+            content.innerHTML = totalShown ? html : '<div class="no-results">No studies match your search.</div>';
+        }
+
+        function toggleGroup(header) {
+            header.nextElementSibling.classList.toggle('hidden');
+        }
+
+        function filterGroup(group) {
+            currentFilter = group;
+            document.querySelectorAll('.filter-buttons button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`btn-${group}`).classList.add('active');
+            document.getElementById('searchInput').value = '';
+            renderContent();
+        }
+
+        document.getElementById('searchInput').addEventListener('input', renderContent);
+        renderContent();
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+================================================================
+NOTICE — COPYRIGHT, REDISTRIBUTION AND THIRD-PARTY MATERIAL
+MafiaScopeReview
+================================================================
+
+1. WHAT THIS PACKAGE CONTAINS
+-----------------------------
+This package contains a scoping review and its supporting materials,
+all authored as part of the project:
+
+  - SDG_deception_scoping_review_report.docx  (the review report)
+  - INDEX.html, Articles_Index.html           (interactive navigation)
+  - References.txt                            (the 41-study reference list)
+  - download_papers.ps1 / download_papers.sh  (helper download tools)
+  - README.md, PUBLISHING.md, AI_DISCLOSURE.md, CITATION.cff, LICENSE
+
+These materials are (c) 2026 Geraldo Xexeo (PESC/COPPE, UFRJ) and are
+released under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0). See the LICENSE file.
+
+2. NO THIRD-PARTY PAPERS ARE BUNDLED
+------------------------------------
+This package does NOT include the full text (PDF or otherwise) of any of
+the 41 reviewed papers. Every reviewed study is referenced only by a link
+to its ORIGINAL source. The copyright of each paper belongs to its
+respective authors and publishers, and any reuse of those papers is
+governed by their own licenses and terms — not by this package's license.
+
+The "articles/" folder is intentionally empty. If you choose to run the
+optional download helper, any files it retrieves are obtained directly
+from the publishers' own servers, under those publishers' terms, and are
+NOT redistributed by this package.
+
+3. WHERE THE 41 STUDIES COME FROM
+---------------------------------
+Freely available open-access sources (30 studies):
+  - arXiv.org ................ 25 studies
+  - ACL Anthology ............  4 studies (B3, B4, I1, I2)
+  - CEUR-WS.org ..............  1 study  (D4)
+  These can be downloaded for free from the links in References.txt.
+
+Publisher platforms (11 studies) — access under the publisher's terms:
+  - Springer ................. A4, D2, D3, D8
+  - ACM Digital Library ...... A5, B2, D6
+  - IEEE Xplore .............. B1, D1
+  - Nature Portfolio ......... H1
+  - TAAI / author self-archive D5
+  Many of these are available through institutional subscriptions
+  (e.g. the CAPES Portal de Periodicos) or by request to the authors
+  via ResearchGate / Academia.edu.
+
+4. HOW THIS REVIEW WAS PRODUCED
+-------------------------------
+This scoping review was produced with the assistance of artificial
+intelligence. See AI_DISCLOSURE.md for the full statement.
+
+5. CITING THIS WORK
+-------------------
+Please cite the review using the metadata in CITATION.cff. A copyright
+notice, a link to the work, and an indication of any modifications should
+be retained when you share or adapt this material (CC BY 4.0, Section 3).
+
+Date: 4 June 2026
+================================================================

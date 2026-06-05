@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this scoping review, please cite it as below."
+type: dataset
+title: "MafiaScopeReview — Deception Strategies in Mafia/Werewolf and Related Social Deduction Games: A Scoping Review"
+abstract: >-
+  A scoping review mapping 41 scientific studies (2008–2026) that analyse
+  deception strategies, strategic communication and deceiver detection in
+  Mafia/Werewolf and structurally adjacent social deduction games. This
+  package contains the review report, an interactive index and a reference
+  list; it bundles no third-party papers — every study is linked to its
+  original source.
+authors:
+  - given-names: Geraldo
+    family-names: Xexéo
+    email: xexeo@cos.ufrj.br
+    affiliation: "Programa de Engenharia de Sistemas e Computação (PESC/COPPE), Universidade Federal do Rio de Janeiro (UFRJ)"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"   # <-- add your ORCID here
+keywords:
+  - "Social Deduction Games"
+  - "Deception Strategies"
+  - "Strategic Communication"
+  - "Mafia"
+  - "Werewolf"
+  - "Game Theory"
+  - "Large Language Models"
+  - "Multi-Agent Systems"
+  - "Scoping Review"
+license: CC-BY-4.0
+version: "1.0.0"
+date-released: "2026-06-04"
+repository-code: "https://github.com/xexeo/MafiaScopeReview"
+url: "https://github.com/xexeo/MafiaScopeReview"

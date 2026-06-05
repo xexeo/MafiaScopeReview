@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MafiaScopeReview — Deception in Mafia/Werewolf Social Deduction Games</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #333; min-height: 100vh; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow: hidden; }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; text-align: center; }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.95; margin-bottom: 10px; }
+        .meta { font-size: 0.9em; opacity: 0.85; }
+        nav { background: #f8f9fa; padding: 20px; border-bottom: 2px solid #e0e0e0; display: flex; gap: 15px; flex-wrap: wrap; }
+        nav button { padding: 10px 20px; border: 2px solid #667eea; background: white; color: #667eea; border-radius: 5px; cursor: pointer; font-weight: bold; text-decoration: none; transition: all 0.3s; }
+        nav button:hover { background: #667eea; color: white; }
+        nav button.active { background: #667eea; color: white; }
+        .content { padding: 30px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #667eea; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; }
+        .ai-banner { background: #fff8e1; border: 1px solid #ffe082; border-left: 4px solid #ffb300; padding: 14px 18px; border-radius: 8px; margin-bottom: 24px; font-size: 0.92em; color: #6d4c00; }
+        .ai-banner strong { color: #5a3d00; }
+        .doc-card { background: #f8f9fa; padding: 20px; margin-bottom: 15px; border-radius: 8px; border-left: 4px solid #667eea; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .doc-info h3 { color: #333; margin-bottom: 5px; }
+        .doc-info p { color: #666; font-size: 0.9em; }
+        .doc-link { display: inline-flex; gap: 10px; }
+        .btn { padding: 8px 16px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; font-weight: bold; transition: all 0.3s; }
+        .btn:hover { background: #764ba2; }
+        .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 15px; }
+        .article-item { background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #d62828; position: relative; }
+        .article-item h4 { color: #333; margin-bottom: 6px; font-size: 0.95em; }
+        .article-item p { color: #666; font-size: 0.85em; margin-bottom: 10px; }
+        .article-item a { color: #d62828; text-decoration: none; font-weight: bold; font-size: 0.9em; }
+        .article-item a:hover { text-decoration: underline; }
+        .tag { display: inline-block; font-size: 0.72em; font-weight: bold; padding: 2px 8px; border-radius: 10px; margin-left: 6px; vertical-align: middle; }
+        .tag.oa { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+        .tag.pub { background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .stat { background: #f8f9fa; padding: 20px; text-align: center; border-radius: 8px; }
+        .stat-num { font-size: 2em; font-weight: bold; color: #667eea; }
+        .stat-label { color: #666; font-size: 0.9em; margin-top: 5px; }
+        footer { background: #f8f9fa; padding: 20px; text-align: center; color: #666; border-top: 2px solid #e0e0e0; font-size: 0.9em; }
+        .hidden { display: none; }
+        .search-box { margin-bottom: 20px; }
+        .search-box input { width: 100%; padding: 10px 15px; border: 2px solid #ddd; border-radius: 5px; font-size: 1em; }
+        .search-box input:focus { outline: none; border-color: #667eea; }
+        h3.group-h { color: #667eea; margin: 25px 0 15px; }
+        ol.howto { margin-left: 20px; line-height: 1.8; }
+        table.meta-table { width: 100%; border-collapse: collapse; }
+        table.meta-table td { padding: 10px; border: 1px solid #ddd; }
+        pre.tree { background: #f8f9fa; padding: 15px; border-radius: 5px; overflow-x: auto; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>&#128218; MafiaScopeReview</h1>
+            <p>Deception Strategies in Mafia/Werewolf and Related Social Deduction Games</p>
+            <div class="meta">A Scoping Review &middot; Geraldo Xex&eacute;o (PESC/COPPE, UFRJ) &middot; June 2026</div>
+        </header>
+
+        <nav>
+            <button onclick="showSection('home', this)" class="active">Home</button>
+            <button onclick="showSection('documents', this)">Documents</button>
+            <button onclick="showSection('studies', this)">Studies</button>
+            <button onclick="showSection('info', this)">Info</button>
+        </nav>
+
+        <div class="content">
+            <!-- HOME -->
+            <div id="home" class="section">
+                <div class="ai-banner">
+                    <strong>AI-produced review.</strong> This scoping review was generated by artificial intelligence
+                    &mdash; ChatGPT&nbsp;5.5 for the specification and Claude&nbsp;Opus&nbsp;4.8 for the execution &mdash;
+                    under human direction. It is a best-effort draft and has not been peer reviewed; please verify facts,
+                    links and conclusions against the original sources. See <em>AI_DISCLOSURE.md</em>.
+                </div>
+
+                <h2>Welcome</h2>
+                <p style="margin-bottom: 20px; color: #555;">
+                    This package maps the scientific literature on deception strategies, strategic communication and
+                    deceiver detection in Mafia/Werewolf and structurally adjacent social deduction games. It covers
+                    <strong>41 studies (2008&ndash;2026)</strong> organised into nine research families.
+                    <strong>No paper is bundled here</strong> &mdash; every study links to its original source.
+                </p>
+
+                <div class="stats">
+                    <div class="stat"><div class="stat-num">41</div><div class="stat-label">Studies reviewed</div></div>
+                    <div class="stat"><div class="stat-num">9</div><div class="stat-label">Research families</div></div>
+                    <div class="stat"><div class="stat-num">30</div><div class="stat-label">Open-access links</div></div>
+                    <div class="stat"><div class="stat-num">2008&ndash;2026</div><div class="stat-label">Period covered</div></div>
+                </div>
+
+                <h3 class="group-h">How to use this package</h3>
+                <ol class="howto">
+                    <li><strong>Read the report:</strong> open <em>SDG_deception_scoping_review_report.docx</em> for the full review.</li>
+                    <li><strong>Browse the studies:</strong> use the <em>Studies</em> tab to open each paper at its original source.</li>
+                    <li><strong>Filter and search:</strong> <em>Articles_Index.html</em> offers a searchable, filterable index.</li>
+                    <li><strong>Quick reference:</strong> <em>References.txt</em> lists all 41 studies with links.</li>
+                    <li><strong>Fetch open-access PDFs (optional):</strong> run <em>download_papers.ps1</em> (Windows) or <em>download_papers.sh</em> (macOS/Linux) to download the 25 arXiv papers into <em>articles/</em>.</li>
+                </ol>
+            </div>
+
+            <!-- DOCUMENTS -->
+            <div id="documents" class="section hidden">
+                <h2>Package Documents</h2>
+
+                <div class="doc-card">
+                    <div class="doc-info"><h3>Main report (DOCX)</h3><p>The full scoping review: abstract, methods, results and conclusions</p></div>
+                    <div class="doc-link"><a href="SDG_deception_scoping_review_report.docx" class="btn">Open</a></div>
+                </div>
+                <div class="doc-card">
+                    <div class="doc-info"><h3>Articles index (HTML)</h3><p>Searchable, filterable index linking to every original source</p></div>
+                    <div class="doc-link"><a href="Articles_Index.html" class="btn">Open</a></div>
+                </div>
+                <div class="doc-card">
+                    <div class="doc-info"><h3>Reference list (TXT)</h3><p>All 41 studies with original links and access notes</p></div>
+                    <div class="doc-link"><a href="References.txt" class="btn">Open</a></div>
+                </div>
+                <div class="doc-card">
+                    <div class="doc-info"><h3>Download helper (PowerShell)</h3><p>Downloads the 25 open-access arXiv PDFs into articles/</p></div>
+                    <div class="doc-link"><a href="download_papers.ps1" class="btn">Open</a></div>
+                </div>
+                <div class="doc-card">
+                    <div class="doc-info"><h3>Download helper (Shell)</h3><p>Same downloads for macOS/Linux (curl)</p></div>
+                    <div class="doc-link"><a href="download_papers.sh" class="btn">Open</a></div>
+                </div>
+                <div class="doc-card">
+                    <div class="doc-info"><h3>AI disclosure</h3><p>How the review was produced (ChatGPT 5.5 + Claude Opus 4.8)</p></div>
+                    <div class="doc-link"><a href="AI_DISCLOSURE.md" class="btn">Open</a></div>
+                </div>
+                <div class="doc-card">
+                    <div class="doc-info"><h3>License &amp; notice</h3><p>CC BY 4.0 license and the third-party copyright notice</p></div>
+                    <div class="doc-link"><a href="LICENSE" class="btn">LICENSE</a><a href="NOTICE.txt" class="btn">NOTICE</a></div>
+                </div>
+            </div>
+
+            <!-- STUDIES -->
+            <div id="studies" class="section hidden">
+                <h2>The 41 Studies</h2>
+                <p style="color:#555; margin-bottom:18px;">Each link opens the paper at its <strong>original source</strong>. No PDF is stored in this package.</p>
+
+                <div class="search-box">
+                    <input type="text" id="searchInput" onkeyup="filterStudies()" placeholder="Search by ID, title or author...">
+                </div>
+
+                <h3 class="group-h">Group A &mdash; Mathematical Models and Game Theory</h3>
+                <div class="articles-grid">
+                    <div class="article-item"><h4>[A1] Braverman, Etesami &amp; Mossel (2008)</h4><p>Mafia: a theoretical study of players and coalitions</p><a href="https://arxiv.org/abs/math/0609534" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[A2] Yao (2008)</h4><p>A theoretical study of Mafia games</p><a href="https://arxiv.org/abs/0804.0071" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[A3] Migdal (2010)</h4><p>A mathematical model of the Mafia game</p><a href="https://arxiv.org/abs/1009.1031" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[A4] Bi &amp; Tanaka (2016)</h4><p>Human-side strategies against the stealth-werewolf strategy</p><a href="https://link.springer.com/chapter/10.1007/978-3-319-50935-8_9" target="_blank">Original source &rarr;</a><span class="tag pub">Publisher</span></div>
+                    <div class="article-item"><h4>[A5] (2025)</h4><p>Optimal strategy in the Werewolf game: a theoretical study</p><a href="https://dl.acm.org/doi/10.1145/3774646" target="_blank">Original source &rarr;</a><span class="tag pub">Publisher</span></div>
+                </div>
+
+                <h3 class="group-h">Group B &mdash; Behavioural, Vocal and Multimodal Analysis</h3>
+                <div class="articles-grid">
+                    <div class="article-item"><h4>[B1] Chittaranjan &amp; Hung (2010)</h4><p>Are you a werewolf? Detecting deceptive roles and outcomes</p><a href="https://ieeexplore.ieee.org/document/5494961" target="_blank">Original source &rarr;</a><span class="tag pub">Publisher</span></div>
+                    <div class="article-item"><h4>[B2] Hung &amp; Chittaranjan (2010)</h4><p>The Idiap Wolf Corpus: exploring group behaviour</p><a href="https://dl.acm.org/doi/10.1145/1873951.1874102" target="_blank">Original source &rarr;</a><span class="tag pub">Publisher</span></div>
+                    <div class="article-item"><h4>[B3] Lai et al. (2023)</h4><p>Werewolf Among Us: multimodal persuasion resources</p><a href="https://aclanthology.org/2023.findings-acl.411/" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[B4] Stepputtis et al. (2023)</h4><p>Long-horizon dialogue understanding for Avalon</p><a href="https://aclanthology.org/2023.findings-emnlp.748/" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                </div>
+
+                <h3 class="group-h">Group C &mdash; Text-Based Deception Detection</h3>
+                <div class="articles-grid">
+                    <div class="article-item"><h4>[C1] de Ruiter &amp; Kachergis (2018)</h4><p>The Mafiascum dataset: a large text corpus for deception detection</p><a href="https://arxiv.org/abs/1811.07851" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[C2] Ibraheem, Zhou &amp; DeNero (2022)</h4><p>Putting the con in context: identifying deceptive actors in Mafia</p><a href="https://arxiv.org/abs/2207.02253" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                </div>
+
+                <h3 class="group-h">Group D &mdash; Pre-LLM Agents, Simulation and Log Analysis</h3>
+                <div class="articles-grid">
+                    <div class="article-item"><h4>[D1] Nakamura et al. (2016)</h4><p>Human-like agent using a multi-perspective psychological model</p><a href="https://www.researchgate.net/publication/313808845" target="_blank">Original source &rarr;</a><span class="tag pub">Publisher</span></div>
+                    <div class="article-item"><h4>[D2] Hirata et al. (2016)</h4><p>Werewolf modeling using action probabilities from play-logs</p><a href="https://link.springer.com/chapter/10.1007/978-3-319-50935-8_10" target="_blank">Original source &rarr;</a><span class="tag pub">Publisher</span></div>
+                    <div class="article-item"><h4>[D3] Toriumi et al. (2017)</h4><p>AI Wolf contest: game AI using collective intelligence</p><a href="https://link.springer.com/chapter/10.1007/978-3-319-57969-6_8" target="_blank">Original source &rarr;</a><span class="tag pub">Publisher</span></div>
+                    <div class="article-item"><h4>[D4] (2017)</h4><p>Behavior analysis of executed/attacked players by ILP</p><a href="https://ceur-ws.org/Vol-1865/paper-08.pdf" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[D5] Wang &amp; Kaneko (2018)</h4><p>Deep reinforcement learning in Werewolf game agents</p><a href="https://www.researchgate.net/publication/329953029" target="_blank">Original source &rarr;</a><span class="tag pub">Publisher</span></div>
+                    <div class="article-item"><h4>[D6] (2019)</h4><p>AI agent commitment in One Night Ultimate Werewolf</p><a href="https://dl.acm.org/doi/abs/10.5555/3505425.3505445" target="_blank">Original source &rarr;</a><span class="tag pub">Publisher</span></div>
+                    <div class="article-item"><h4>[D7] (2023)</h4><p>Playing Werewolf with AI for language understanding</p><a href="https://arxiv.org/abs/2302.10646" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[D8] (2024)</h4><p>Predicting execution/attack probabilities via ML of game logs</p><a href="https://link.springer.com/chapter/10.1007/978-981-97-1714-9_13" target="_blank">Original source &rarr;</a><span class="tag pub">Publisher</span></div>
+                </div>
+
+                <h3 class="group-h">Group E &mdash; Deduction via Deep RL / Search</h3>
+                <div class="articles-grid">
+                    <div class="article-item"><h4>[E1] Serrino et al. (2019)</h4><p>Finding friend and foe in multi-agent games (DeepRole)</p><a href="https://arxiv.org/abs/1906.02330" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                </div>
+
+                <h3 class="group-h">Group F &mdash; LLM Agents that Play Werewolf</h3>
+                <div class="articles-grid">
+                    <div class="article-item"><h4>[F1] Xu et al. (2023)</h4><p>Exploring LLMs for communication games: Werewolf</p><a href="https://arxiv.org/abs/2309.04658" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[F2] Xu et al. (2024)</h4><p>Language agents with RL for strategic play in Werewolf</p><a href="https://arxiv.org/abs/2310.18940" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[F3] (2024)</h4><p>Enhance reasoning for LLMs in the game Werewolf</p><a href="https://arxiv.org/abs/2402.02330" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[F4] (2025)</h4><p>Strategic agents with iterative latent-space policy optimization</p><a href="https://arxiv.org/abs/2502.04686" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[F5] (2025)</h4><p>MultiMind: multimodal reasoning and theory of mind</p><a href="https://arxiv.org/abs/2504.18039" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[F6] (2024)</h4><p>A Werewolf agent that does not truly trust LLMs</p><a href="https://arxiv.org/abs/2409.01575" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[F7] Bailis, Friedhoff &amp; Chen (2024)</h4><p>Werewolf Arena: a case study in LLM evaluation</p><a href="https://arxiv.org/abs/2407.13943" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                </div>
+
+                <h3 class="group-h">Group G &mdash; LLM Agents in Adjacent Games</h3>
+                <div class="articles-grid">
+                    <div class="article-item"><h4>[G1] Wang et al. (2023)</h4><p>Avalon's game of thoughts: recursive contemplation (ReCon)</p><a href="https://arxiv.org/abs/2310.01320" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[G2] Light et al. (2023)</h4><p>AvalonBench: evaluating LLMs playing Avalon</p><a href="https://arxiv.org/abs/2310.05036" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[G3] O'Gara (2023)</h4><p>Hoodwinked: deception and cooperation in a text-based game</p><a href="https://arxiv.org/abs/2308.01404" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[G4] Sarkar et al. (2025)</h4><p>Training LMs for social deduction with multi-agent RL</p><a href="https://arxiv.org/abs/2502.06060" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[G5] (2025)</h4><p>Among Us: a sandbox for measuring/detecting agentic deception</p><a href="https://arxiv.org/abs/2504.04072" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[G6] (2026)</h4><p>Deception and communication in multi-agent systems (Among Us)</p><a href="https://arxiv.org/abs/2603.26635" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                </div>
+
+                <h3 class="group-h">Group H &mdash; LLM-Based Detection and Evaluation</h3>
+                <div class="articles-grid">
+                    <div class="article-item"><h4>[H1] Yoo &amp; Kim (2024)</h4><p>Finding deceivers in social context with LLMs (Mafia)</p><a href="https://www.nature.com/articles/s41598-024-81997-5" target="_blank">Original source &rarr;</a><span class="tag pub">Publisher</span></div>
+                    <div class="article-item"><h4>[H2] (2025)</h4><p>Deceive, detect, and disclose: LLMs play Mini-Mafia</p><a href="https://arxiv.org/abs/2509.23023" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[H3] (2025)</h4><p>Beyond survival: evaluating LLMs with human-aligned strategies</p><a href="https://arxiv.org/abs/2510.11389" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[H4] (2025)</h4><p>CSP4SDG: constraint &amp; information-theory role identification</p><a href="https://arxiv.org/abs/2511.06175" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[H5] (2025)</h4><p>WOLF: Werewolf-based observations for LLM deception</p><a href="https://arxiv.org/abs/2512.09187" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[H6] (2026)</h4><p>Measuring LLM deception quality against humans (Werewolf)</p><a href="https://arxiv.org/abs/2601.13709" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                </div>
+
+                <h3 class="group-h">Group I &mdash; AIWolfDial Shared-Task Summaries</h3>
+                <div class="articles-grid">
+                    <div class="article-item"><h4>[I1] Kano et al. (2023)</h4><p>AIWolfDial 2023: natural-language division summary</p><a href="https://aclanthology.org/2023.inlg-genchal.13/" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                    <div class="article-item"><h4>[I2] Kano et al. (2024)</h4><p>AIWolfDial 2024: natural-language division summary</p><a href="https://aclanthology.org/2024.aiwolfdial-1.1/" target="_blank">Original source &rarr;</a><span class="tag oa">Open access</span></div>
+                </div>
+
+                <p id="noResults" class="hidden" style="text-align:center; padding:30px; color:#999;">No studies match your search.</p>
+
+                <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; color: #999;">
+                    <strong>Note:</strong> 30 of the 41 studies are openly available (arXiv, ACL Anthology, CEUR);
+                    11 are on publisher platforms (Springer, IEEE, ACM, Nature) and may require institutional access.
+                </p>
+            </div>
+
+            <!-- INFO -->
+            <div id="info" class="section hidden">
+                <h2>Package Information</h2>
+
+                <h3 class="group-h">File structure</h3>
+                <pre class="tree">
+MafiaScopeReview/
+&#9500;&#9472; INDEX.html                                  (this portal)
+&#9500;&#9472; README.md
+&#9500;&#9472; SDG_deception_scoping_review_report.docx     (the review)
+&#9500;&#9472; Articles_Index.html                          (searchable index)
+&#9500;&#9472; References.txt                               (41 studies, links)
+&#9500;&#9472; download_papers.ps1 / download_papers.sh     (optional helpers)
+&#9500;&#9472; AI_DISCLOSURE.md                             (AI authorship statement)
+&#9500;&#9472; NOTICE.txt                                   (copyright notice)
+&#9500;&#9472; CITATION.cff                                 (citation metadata)
+&#9500;&#9472; LICENSE                                      (CC BY 4.0)
+&#9500;&#9472; PUBLISHING.md                                (release guide)
+&#9492;&#9472; articles/                                    (empty; populated by the helper scripts)
+                </pre>
+
+                <h3 class="group-h">Metadata</h3>
+                <table class="meta-table">
+                    <tr style="background:#f8f9fa;"><td><strong>Title</strong></td><td>Deception Strategies in Mafia/Werewolf and Related Social Deduction Games: A Scoping Review</td></tr>
+                    <tr><td><strong>Author</strong></td><td>Geraldo Xex&eacute;o (xexeo@cos.ufrj.br)</td></tr>
+                    <tr style="background:#f8f9fa;"><td><strong>Affiliation</strong></td><td>PESC/COPPE, Universidade Federal do Rio de Janeiro (UFRJ)</td></tr>
+                    <tr><td><strong>Date</strong></td><td>4 June 2026</td></tr>
+                    <tr style="background:#f8f9fa;"><td><strong>Studies reviewed</strong></td><td>41 (2008&ndash;2026); none bundled, all linked to original sources</td></tr>
+                    <tr><td><strong>License</strong></td><td>CC BY 4.0 (this package's own materials)</td></tr>
+                    <tr style="background:#f8f9fa;"><td><strong>Produced by</strong></td><td>AI: ChatGPT 5.5 (specification) + Claude Opus 4.8 (execution)</td></tr>
+                </table>
+
+                <h3 class="group-h">License</h3>
+                <p style="color:#555;">The review report, indexes, documentation and scripts are licensed under
+                <strong>CC BY 4.0</strong>. The 41 reviewed papers are not included and remain under the copyright of
+                their respective authors and publishers. See <em>LICENSE</em> and <em>NOTICE.txt</em>.</p>
+
+                <h3 class="group-h">AI disclosure</h3>
+                <p style="color:#555;">This review was produced by AI under human direction and is a best-effort,
+                non-peer-reviewed draft. Verify all facts and citations against the original sources. Full statement in
+                <em>AI_DISCLOSURE.md</em>.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>MafiaScopeReview &middot; created 4 June 2026 &middot; CC BY 4.0 &middot; AI-produced (ChatGPT 5.5 + Claude Opus 4.8)</p>
+            <p style="margin-top:6px;">For publishing guidance see PUBLISHING.md (Zenodo, OSF, GitHub).</p>
+        </footer>
+    </div>
+
+    <script>
+        function showSection(id, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        }
+        function filterStudies() {
+            var q = document.getElementById('searchInput').value.toLowerCase();
+            var items = document.querySelectorAll('#studies .article-item');
+            var anyVisible = false;
+            items.forEach(function(it) {
+                var match = it.textContent.toLowerCase().indexOf(q) !== -1;
+                it.style.display = match ? '' : 'none';
+                if (match) anyVisible = true;
+            });
+            document.querySelectorAll('#studies .group-h').forEach(function(h) {
+                var grid = h.nextElementSibling;
+                var visible = grid && grid.querySelectorAll('.article-item:not([style*="display: none"])').length > 0;
+                h.style.display = visible ? '' : 'none';
+                if (grid) grid.style.display = visible ? '' : 'none';
+            });
+            document.getElementById('noResults').classList.toggle('hidden', anyVisible);
+        }
+    </script>
+</body>
+</html>
